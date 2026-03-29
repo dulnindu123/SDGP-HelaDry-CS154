@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
 import 'dart:async';
-import 'firebase_service.dart';
+import 'dart:convert';
+import 'package:firebase_database/firebase_database.dart';
 import 'wifi_credential_service.dart';
 
 // Active Drying Batch
@@ -26,19 +26,20 @@ class SessionStore extends ChangeNotifier {
     _overTempAlert = _prefs!.getBool('overTempAlert') ?? true;
     _lowBatteryAlert = _prefs!.getBool('lowBatteryAlert') ?? true;
     _sensorFaultAlert = _prefs!.getBool('sensorFaultAlert') ?? true;
-    
+
     // Load persisted session data
     _userName = _prefs!.getString('userName') ?? _userName;
     _userEmail = _prefs!.getString('userEmail') ?? _userEmail;
     _connectionMode = _prefs!.getString('connectionMode') ?? '';
     _pairedDeviceId = _prefs!.getString('pairedDeviceId') ?? '';
     _pairedDeviceName = _prefs!.getString('pairedDeviceName') ?? '';
-    
+
     // Automatically start listening if we have a device
     if (_pairedDeviceId.isNotEmpty) {
+      // Use a delayed call to ensure the database is ready or just use the local method
       startListeningToMetrics(_pairedDeviceId);
     }
-    
+
     notifyListeners();
   }
 
@@ -177,11 +178,30 @@ class SessionStore extends ChangeNotifier {
 
   void startListeningToMetrics(String deviceId) {
     stopListeningToMetrics();
-    _metricsSubscription =
-        FirebaseDeviceService().listenToLiveMetrics(deviceId).listen((metrics) {
-      if (metrics.isNotEmpty) {
-        _liveMetrics = metrics;
-        notifyListeners();
+    // Use the FirebaseDatabase instance directly to avoid redundant service instantiation
+    final db = FirebaseDatabase.instance.ref();
+    _metricsSubscription = db
+        .child('devices')
+        .child(deviceId)
+        .child('live')
+        .onValue
+        .listen((event) {
+      if (event.snapshot.value != null) {
+        try {
+          if (event.snapshot.value is Map) {
+            final Map<dynamic, dynamic> metrics =
+                event.snapshot.value as Map<dynamic, dynamic>;
+            _liveMetrics = Map<String, dynamic>.from(metrics);
+          } else if (event.snapshot.value is String) {
+            // ESP32 sometimes sends raw JSON strings
+            final Map<String, dynamic> metrics =
+                jsonDecode(event.snapshot.value as String);
+            _liveMetrics = metrics;
+          }
+          notifyListeners();
+        } catch (e) {
+          debugPrint("SessionStore: Error parsing metrics: $e");
+        }
       }
     });
   }

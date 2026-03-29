@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../../services/session_store.dart';
+import '../../../services/connection_controller.dart';
 import '../../../app/routes.dart';
 
 class SplashPage extends StatefulWidget {
@@ -60,6 +61,9 @@ class _SplashPageState extends State<SplashPage>
       // Check if we already have a paired device and connection mode
       if (session.connectionMode.isNotEmpty &&
           session.pairedDeviceId.isNotEmpty) {
+        // Sync ConnectionController with the stored session data
+        context.read<ConnectionController>().syncWithSession(session);
+
         // Already set up, go straight to dashboard
         Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
       } else {

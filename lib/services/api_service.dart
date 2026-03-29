@@ -4,20 +4,35 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import '../app/app_config.dart';
 
+/// A service class responsible for managing interactions with the backend REST API.
+/// 
+/// This class handles authentication, device registration, session management,
+/// and hardware control commands by sending HTTP requests to the centralized
+/// Flask/Python backend.
 class ApiService {
+  /// The current base URL for API requests. Defaults to the value in [AppConfig].
   String _baseUrl = AppConfig.baseUrl;
   String get baseUrl => _baseUrl;
 
+  /// Updates the base URL dynamically.
+  /// 
+  /// This is particularly useful during development to switch between
+  /// production (Render) and local environments. It automatically handles
+  /// stripping trailing slashes and appending the default Flask port (:5000)
+  /// if necessary.
+  /// 
+  /// [ip] The new IP address or hostname for the backend server.
   void setBaseUrl(String ip) {
     if (ip.isEmpty) return;
     String cleanIp = ip.trim();
+    
     // Strip trailing slashes to avoid double slashes in API calls
     while (cleanIp.endsWith('/')) {
       cleanIp = cleanIp.substring(0, cleanIp.length - 1);
     }
     
     if (!cleanIp.startsWith("http")) {
-      // Default to http for local/private IPs, otherwise https
+      // Use HTTP for local networking and HTTPS for production/external URLs.
       if (cleanIp.startsWith("192.168.") || 
           cleanIp.startsWith("10.") || 
           cleanIp.startsWith("172.") || 
@@ -28,7 +43,7 @@ class ApiService {
       }
     }
     
-    // Append :5000 if no port is specified and it's not a production (Render) URL
+    // Auto-append port 5000 if no port is specified and it's not a production URL.
     if (!cleanIp.contains(".onrender.com") && !RegExp(r':\d+').hasMatch(cleanIp)) {
       cleanIp = "$cleanIp:5000";
     }
@@ -37,6 +52,7 @@ class ApiService {
     debugPrint("ApiService: Base URL updated to $_baseUrl");
   }
 
+  /// Verifies connectivity to the backend server by calling the root endpoint.
   Future<void> checkServerStatus() async {
     try {
       final response = await http.get(Uri.parse("$_baseUrl/"));
@@ -53,8 +69,12 @@ class ApiService {
     }
   }
 
+  /// Generates the standard headers required for authenticated API requests.
+  /// 
+  /// It retrieves the current Firebase User's JWT ID Token to include in the 
+  /// 'Authorization' header as a Bearer token.
   Future<Map<String, String>> _getAuthHeaders() async {
-    // This pulls the unique ID Token from the user who logged in on your Login Page
+    // Force refresh the token to ensure it hasn't expired.
     String? token = await FirebaseAuth.instance.currentUser?.getIdToken(true);
 
     return {
@@ -63,6 +83,10 @@ class ApiService {
     };
   }
 
+  /// Registers a new hardware device with the backend and links it to the current user.
+  /// 
+  /// [macId] The unique hardware MAC address/ID of the ESP32.
+  /// [name] A human-readable nickname for the device.
   Future<void> registerDevice(String macId, String name) async {
     final response = await http.post(
       Uri.parse('$_baseUrl/device/register'),
@@ -74,6 +98,9 @@ class ApiService {
     }
   }
 
+  /// Initiates a new dehydration session (batch) for a specific device.
+  /// 
+  /// [payload] includes session details like target temperature, duration, and crop type.
   Future<void> startSession(Map<String, dynamic> payload) async {
     try {
       await http.post(
@@ -86,6 +113,7 @@ class ApiService {
     }
   }
 
+  /// Gracefully stops an active dehydration session.
   Future<void> stopSession(String deviceId) async {
     try {
       await http.post(
@@ -98,6 +126,7 @@ class ApiService {
     }
   }
 
+  /// Updates the target dehydration temperature in real-time.
   Future<void> updateTemperature(String deviceId, double temp) async {
     try {
       await http.post(
@@ -110,6 +139,7 @@ class ApiService {
     }
   }
 
+  /// Adjusts the fan speed of the dehydrator (0-100%).
   Future<void> updateFanSpeed(String deviceId, int speed) async {
     try {
       await http.post(
@@ -122,6 +152,7 @@ class ApiService {
     }
   }
 
+  /// Manually toggles the physical heater hardware on or off.
   Future<void> toggleHeater(String deviceId, bool state) async {
     try {
       await http.post(
@@ -135,6 +166,7 @@ class ApiService {
     }
   }
 
+  /// Triggers an immediate emergency shutdown of all hardware components on the device.
   Future<void> emergencyStop(String deviceId) async {
     try {
       await http.post(
@@ -147,6 +179,7 @@ class ApiService {
     }
   }
 
+  /// Fetches historical dehydration records (session logs) for the logged-in user.
   Future<List<dynamic>> fetchMyRecords() async {
     try {
       final response = await http.get(
@@ -163,3 +196,4 @@ class ApiService {
     return [];
   }
 }
+

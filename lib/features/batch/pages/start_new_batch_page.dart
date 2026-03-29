@@ -2,11 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:provider/provider.dart'; // To access SessionStore
+import 'package:provider/provider.dart';
 import '../../../services/session_store.dart';
 import '../../../app/mock_data.dart';
 import '../../../app/app_config.dart';
 
+/// A page that allows users to configure and initiate a new dehydration batch.
+/// 
+/// It provides two modes:
+/// 1. **Auto Mode**: Uses predefined optimal settings (temperature/duration) for selected crops.
+/// 2. **Manual Mode**: Allows users to override settings and enter custom batch details.
 class StartNewBatchPage extends StatefulWidget {
   const StartNewBatchPage({super.key});
 
@@ -15,13 +20,18 @@ class StartNewBatchPage extends StatefulWidget {
 }
 
 class _StartNewBatchPageState extends State<StartNewBatchPage> {
-  // State Variables
+  // --- UI State Variables ---
+  
+  /// Index of the currently selected crop from [MockData.crops].
   int _selectedCropIndex = 0;
+  /// If true, use optimized settings for the selected crop; if false, enable custom sliders.
   bool _isAutoMode = true;
+  /// The target temperature in Celsius.
   double _targetTemp = 60.0;
-  bool _isDrying = false; // Tracks if a batch is active
+  /// Local UI state to track if a command was recently sent.
+  bool _isDrying = false;
 
-  // Controllers
+  // --- Input Controllers ---
   final TextEditingController _weightController = TextEditingController();
   final TextEditingController _traysController = TextEditingController();
   final TextEditingController _durationController = TextEditingController();
@@ -30,6 +40,7 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
   @override
   void initState() {
     super.initState();
+    // Initialize the UI with the default crop's optimized settings.
     _syncAutoSettings();
   }
 
@@ -42,6 +53,8 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
     super.dispose();
   }
 
+  /// Updates the temperature and duration controllers based on the selected crop's
+  /// optimized presets when in Auto Mode.
   void _syncAutoSettings() {
     if (_isAutoMode) {
       final selectedCrop = MockData.crops[_selectedCropIndex];
@@ -52,7 +65,9 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
     }
   }
 
-  // Logic to handle the STOP command
+  /// Transmits a 'STOP' command to the Flask backend to halt the current session.
+  /// 
+  /// This endpoint triggers the ESP32 to shut down the heater and fan immediately.
   Future<void> _handleStopBatch() async {
     final session = context.read<SessionStore>();
 
@@ -80,7 +95,8 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
 
       if (response.statusCode == 200) {
         setState(() => _isDrying = false);
-        session.setActiveBatch(null); // Clear active batch so dashboard updates
+        // Reset the global session state to ensure the dashboard reflects the IDLE state.
+        session.setActiveBatch(null); 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
               content: Text('Emergency Stop Sent!'),
@@ -98,7 +114,11 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
     }
   }
 
-  /// Communicates with Flask Blueprint: /device/start
+  /// Validates user input and transmits a 'START' command to initiate a new session.
+  /// 
+  /// This sends the configuration (crop, temperature, weight, duration) to the 
+  /// `/device/start` Flask endpoint, which then publishes the parameters to 
+  /// Firebase Realtime Database for the ESP32 to pull.
   Future<void> _handleStartBatch() async {
     final selectedCrop = MockData.crops[_selectedCropIndex];
     final session = context.read<SessionStore>();
@@ -157,7 +177,7 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         setState(() => _isDrying = true);
-        // Set active batch in SessionStore using backend response if available
+        // Persist the batch details in the SessionStore to show live progress on the dashboard.
         final backendBatch = responseData['batch'] ?? batchData;
         session.setActiveBatch(backendBatch);
         ScaffoldMessenger.of(context).showSnackBar(
@@ -199,6 +219,7 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
             Text('Select Crop *',
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 12),
+            // Horizonatal list of available crop Presets.
             Wrap(
                spacing: 12,
               runSpacing: 12,
@@ -247,6 +268,7 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
             const SizedBox(height: 30),
             Text('Drying Mode', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 12),
+            // Toggle between Auto (Optimized) and Manual (Custom) settings.
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
@@ -267,6 +289,7 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
               ),
             ),
             const SizedBox(height: 30),
+            // Form fields for session specifics.
             Row(
               children: [
                 Expanded(
@@ -300,6 +323,7 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
                       style: TextStyle(color: accentColor, fontSize: 12)),
               ],
             ),
+            // Temperature slider - disabled in Auto mode.
             Slider(
               value: _targetTemp,
               min: 30,
@@ -317,7 +341,7 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
                 _batchNameController, isDark, cardColor),
             const SizedBox(height: 40),
 
-            // SIDE-BY-SIDE BUTTONS: Always visible
+            // Navigation and Command Buttons.
             Row(
               children: [
                 // START BUTTON
@@ -334,7 +358,7 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
                       ),
                       child: const Text('START',
                           style: TextStyle(
-                              fontSize: 16,
+                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: Colors.white)),
                     ),
@@ -370,6 +394,7 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
     );
   }
 
+  /// Builds a segmented tab for toggling drying modes.
   Widget _buildModeTab(String label, bool isActive, bool isDark,
       Color accentColor, VoidCallback onTap) {
     return Expanded(
@@ -393,6 +418,7 @@ class _StartNewBatchPageState extends State<StartNewBatchPage> {
     );
   }
 
+  /// Helper widget for building stylized text input fields.
   Widget _buildField(String label, String hint,
       TextEditingController controller, bool isDark, Color cardColor,
       {bool enabled = true, TextInputType keyboard = TextInputType.text}) {

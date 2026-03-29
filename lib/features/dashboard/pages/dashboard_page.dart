@@ -9,6 +9,7 @@ import '../../../app/mock_data.dart';
 import '../../../widgets/app_card.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../../services/api_service.dart';
+import '../../../services/connection_controller.dart';
 import '../../../app/app_config.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -28,11 +29,17 @@ class _DashboardPageState extends State<DashboardPage> {
     if (!_checkedActive) {
       _checkedActive = true;
       _checkAndSetActiveBatch();
-      
+
       // Also ensure we are listening to metrics if a device is paired
       final session = context.read<SessionStore>();
       if (session.pairedDeviceId.isNotEmpty) {
         session.startListeningToMetrics(session.pairedDeviceId);
+
+        // Ensure ConnectionController is also synced
+        final connCtrl = context.read<ConnectionController>();
+        if (connCtrl.fb.deviceId != session.pairedDeviceId) {
+          connCtrl.syncWithSession(session);
+        }
       }
     }
   }
@@ -72,14 +79,15 @@ class _DashboardPageState extends State<DashboardPage> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final session = context.watch<SessionStore>();
     final metrics = session.liveMetrics;
-    final subtextColor = isDark
-        ? const Color(0xFF8892B0)
-        : const Color(0xFF64748B);
+    final subtextColor =
+        isDark ? const Color(0xFF8892B0) : const Color(0xFF64748B);
     final now = DateTime.now();
-    final hour = now.hour == 0 ? 12 : (now.hour > 12 ? now.hour - 12 : now.hour);
+    final hour =
+        now.hour == 0 ? 12 : (now.hour > 12 ? now.hour - 12 : now.hour);
     final minute = now.minute.toString().padLeft(2, '0');
     final amPm = now.hour >= 12 ? 'PM' : 'AM';
-    final syncDateStr = '${now.month}/${now.day}/${now.year} $hour:$minute $amPm';
+    final syncDateStr =
+        '${now.month}/${now.day}/${now.year} $hour:$minute $amPm';
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -376,9 +384,9 @@ class _DashboardPageState extends State<DashboardPage> {
                           context,
                           Icons.thermostat,
                           'Temperature',
-                          session.useCelsius 
-                              ? '${(metrics['temperature'] as double).toStringAsFixed(0)}°C'
-                              : '${((metrics['temperature'] as double) * 9 / 5 + 32).toStringAsFixed(0)}°F',
+                          session.useCelsius
+                              ? '${((metrics['temperature'] ?? 0.0) as num).toDouble().toStringAsFixed(1)}°C'
+                              : '${(((metrics['temperature'] ?? 0.0) as num).toDouble() * 9 / 5 + 32).toStringAsFixed(1)}°F',
                           const Color(0xFFEF5350),
                           isDark,
                         ),
@@ -389,7 +397,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           context,
                           Icons.water_drop,
                           'Humidity',
-                          '${(metrics['humidity'] as double).toStringAsFixed(0)}%',
+                          '${((metrics['humidity'] ?? 0.0) as num).toDouble().toStringAsFixed(1)}%',
                           const Color(0xFF42A5F5),
                           isDark,
                         ),
@@ -430,7 +438,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           context,
                           Icons.battery_charging_full,
                           'Battery',
-                          '${metrics['battery']}V',
+                          '${((metrics['battery'] ?? 0.0) as num).toDouble().toStringAsFixed(2)}V',
                           const Color(0xFF4CAF50),
                           isDark,
                         ),
@@ -685,12 +693,12 @@ class _ActiveBatchTimerCard extends StatefulWidget {
   final Map<String, dynamic> batch;
   final bool isDark;
   final Color subtextColor;
-  const _ActiveBatchTimerCard({required this.batch, required this.isDark, required this.subtextColor});
+  const _ActiveBatchTimerCard(
+      {required this.batch, required this.isDark, required this.subtextColor});
 
   @override
   State<_ActiveBatchTimerCard> createState() => _ActiveBatchTimerCardState();
 }
-
 
 class _ActiveBatchTimerCardState extends State<_ActiveBatchTimerCard> {
   late int _durationHours;
@@ -711,7 +719,8 @@ class _ActiveBatchTimerCardState extends State<_ActiveBatchTimerCard> {
         ? widget.batch["duration"] as int
         : int.tryParse(widget.batch["duration"].toString()) ?? 0;
     // Use start_date or start_time, fallback to now if missing
-    final rawStart = widget.batch["start_date"] ?? widget.batch["start_time"] ?? "";
+    final rawStart =
+        widget.batch["start_date"] ?? widget.batch["start_time"] ?? "";
     _startTime = DateTime.tryParse(rawStart) ?? DateTime.now();
     _endTime = _startTime.add(Duration(hours: _durationHours));
     _remaining = _endTime.difference(DateTime.now());
@@ -735,7 +744,7 @@ class _ActiveBatchTimerCardState extends State<_ActiveBatchTimerCard> {
     final h = d.inHours;
     final m = d.inMinutes % 60;
     final s = d.inSeconds % 60;
-    return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}' ;
+    return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
   }
 
   @override
@@ -790,7 +799,7 @@ class _ActiveBatchTimerCardState extends State<_ActiveBatchTimerCard> {
             Icon(Icons.thermostat, size: 18, color: subtextColor),
             const SizedBox(width: 4),
             Text(
-              batch["temperature"] == null 
+              batch["temperature"] == null
                   ? "-"
                   : session.useCelsius
                       ? '${batch["temperature"]}°C'
@@ -808,8 +817,9 @@ class _ActiveBatchTimerCardState extends State<_ActiveBatchTimerCard> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Started: ${batch["start_date"] != null ? (batch["start_date"] as String).split('T')[0] : '-'}',
-          style: TextStyle(fontSize: 13, color: subtextColor.withValues(alpha: 0.8)),
+          'Started: ${batch["start_date"] != null ? batch["start_date"].toString().split('T')[0] : '-'}',
+          style: TextStyle(
+              fontSize: 13, color: subtextColor.withValues(alpha: 0.8)),
         ),
         const SizedBox(height: 12),
         Row(
@@ -818,7 +828,9 @@ class _ActiveBatchTimerCardState extends State<_ActiveBatchTimerCard> {
             const Icon(Icons.hourglass_bottom, color: Colors.amber, size: 22),
             const SizedBox(width: 6),
             Text(
-              _remaining > Duration.zero ? 'Time Left: ${_formatDuration(_remaining)}' : 'Batch Complete!',
+              _remaining > Duration.zero
+                  ? 'Time Left: ${_formatDuration(_remaining)}'
+                  : 'Batch Complete!',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -834,7 +846,9 @@ class _ActiveBatchTimerCardState extends State<_ActiveBatchTimerCard> {
               child: ElevatedButton(
                 onPressed: null,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: isDark ? const Color(0xFF1A2D4D) : const Color(0xFF1976D2),
+                  backgroundColor: isDark
+                      ? const Color(0xFF1A2D4D)
+                      : const Color(0xFF1976D2),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24,
@@ -845,7 +859,9 @@ class _ActiveBatchTimerCardState extends State<_ActiveBatchTimerCard> {
                   ),
                 ),
                 child: Text(
-                  _remaining > Duration.zero ? 'Batch Running' : 'Batch Complete',
+                  _remaining > Duration.zero
+                      ? 'Batch Running'
+                      : 'Batch Complete',
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),

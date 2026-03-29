@@ -76,23 +76,32 @@ class _PairDevicePageState extends State<PairDevicePage> {
 
       if (!mounted) return;
 
-      if (success) {
-        // [FIX] Wait up to 4 seconds (20 * 200ms) for the first state update
-        String realDeviceId = "";
-        for (int i = 0; i < 20; i++) {
-          await Future.delayed(const Duration(milliseconds: 200));
-          if (ble.deviceState != null && ble.deviceState!.deviceId.isNotEmpty) {
-            realDeviceId = ble.deviceState!.deviceId;
-            developer.log("BLE: Captured deviceId: $realDeviceId");
-            break;
-          }
-        }
+        if (success) {
+          // [FIX] Explicitly read the state to get deviceId as fast as possible
+          await ble.readState();
 
-        if (!mounted) return;
-        final session = context.read<SessionStore>();
-        // Use the real device ID from the firmware if available, otherwise fallback to platform name
-        final finalId =
-            realDeviceId.isNotEmpty ? realDeviceId : device.platformName;
+          // Wait up to 5 seconds (25 * 200ms) for the first state update if readState failed
+          String realDeviceId = "";
+          for (int i = 0; i < 25; i++) {
+            if (ble.deviceState != null && ble.deviceState!.deviceId.isNotEmpty) {
+              realDeviceId = ble.deviceState!.deviceId;
+              developer.log("BLE: Captured deviceId: $realDeviceId");
+              break;
+            }
+            await Future.delayed(const Duration(milliseconds: 200));
+          }
+
+          if (!mounted) return;
+          final session = context.read<SessionStore>();
+          
+          // CRITICAL: Use robust fallback if we STILL don't have the deviceId.
+          // This ensures the app doesn't fall back to 'HELADRY-XXXX' (2 bytes) 
+          // while the device is pushing to 'heladry_xxxxxx' (3 bytes).
+          final finalId = realDeviceId.isNotEmpty 
+              ? realDeviceId 
+              : _generateFirebaseDeviceId(device.remoteId.str, device.platformName);
+          
+          developer.log("Final deviceId chosen: $finalId");
 
         // 2. REGISTER with Backend: This links the Device ID to your Firebase UID
         // This is what prevents the "Device not found" error on the Start Batch page
@@ -400,5 +409,24 @@ class _PairDevicePageState extends State<PairDevicePage> {
         ),
       ),
     );
+  }
+
+  /// Robustly generate the device ID that matches the firmware's formula (heladry_ + last 3 bytes of MAC).
+  String _generateFirebaseDeviceId(String macOrId, String platformName) {
+    // Bluetooth remoteId on Android is typically the MAC (e.g., "AA:BB:CC:DD:EE:FF")
+    // whereas on iOS it's a UUID.
+    final macParts = macOrId.split(':');
+    if (macParts.length >= 6) {
+      // Reconstruct the ESP32 logic: "heladry_" + last 3 bytes of MAC
+      // parts[3], parts[4], parts[5] are the last three bytes
+      final suffix = "${macParts[3]}${macParts[4]}${macParts[5]}".toLowerCase();
+      return "heladry_$suffix";
+    }
+
+    // Fallback: If we can't get the MAC (iOS), we try to extract it from the advertisement name if it follows the pattern.
+    // "HELADRY-XXXX" contains only the LAST 2 bytes. We can't perfectly reconstruct the 3rd byte,
+    // so we must hope for the BLE notification on iOS.
+    developer.log("Warning: Could not derive full MAC from $macOrId. Falling back to platformName.");
+    return platformName.toLowerCase();
   }
 }
