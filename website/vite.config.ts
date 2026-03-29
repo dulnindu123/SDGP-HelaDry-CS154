@@ -9,13 +9,13 @@ export default defineConfig({
     tailwindcss(),
   ],
   server: {
-    port: 3000,
-    host: '0.0.0.0',
-    strictPort: true, // fail fast if port 3000 is taken rather than silently switching
+    port: Number(process.env.PORT) || 3000,
+    host: true, // Listen on all addresses, including LAN and public IPs
+    strictPort: false, // try next available port if current is taken
   },
   preview: {
-    port: 4000,
-    host: '0.0.0.0',
+    port: Number(process.env.PORT) || 4000,
+    host: true,
   },
   build: {
     outDir: 'dist',

@@ -1,0 +1,12 @@
+{
+  "name": "heladry-root",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix website run dev",
+    "build": "npm --prefix website run build",
+    "preview": "npm --prefix website run preview",
+    "lint": "npm --prefix website run lint",
+    "install-all": "npm install && npm --prefix website install"
+  }
+}
