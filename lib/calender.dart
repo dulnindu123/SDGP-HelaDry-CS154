@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-// COMMIT MESSAGE: feat: register calendar route and wire dashboard button
-
 class CalendarPage extends StatefulWidget {
   const CalendarPage({super.key});
   @override
@@ -37,9 +35,9 @@ class _CalendarPageState extends State<CalendarPage> {
   bool _isSameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
   String _formatDate(DateTime d) {
     const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    return '\${d.day} \${m[d.month - 1]} \${d.year}';
+    return '${d.day} ${m[d.month - 1]} ${d.year}';
   }
-  String _formatDuration(Duration d) => d.inHours >= 1 ? '\${d.inHours}h \${d.inMinutes.remainder(60)}m' : '\${d.inMinutes}m';
+  String _formatDuration(Duration d) => d.inHours >= 1 ? '${d.inHours}h ${d.inMinutes.remainder(60)}m' : '${d.inMinutes}m';
 
   int get _monthBatchCount => _events.where((e) =>
   (e.start.month == _focusedMonth.month && e.start.year == _focusedMonth.year) ||
@@ -88,11 +86,11 @@ class _CalendarPageState extends State<CalendarPage> {
           IconButton(icon: Icon(Icons.chevron_left, color: _accent(isDark)), onPressed: _prevMonth),
           Expanded(
             child: Column(children: [
-              Text('\${names[_focusedMonth.month - 1]} \${_focusedMonth.year}',
+              Text('${names[_focusedMonth.month - 1]} ${_focusedMonth.year}',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _text(isDark))),
               const SizedBox(height: 2),
-              Text('\$_monthBatchCount batch\${_monthBatchCount == 1 ? \"\" : \"es\"} this month',
+              Text('$_monthBatchCount batch${_monthBatchCount == 1 ? "" : "es"} this month',
                   style: TextStyle(fontSize: 12, color: _subtext(isDark))),
             ]),
           ),
@@ -145,7 +143,7 @@ class _CalendarPageState extends State<CalendarPage> {
                     border: isToday && !isSelected ? Border.all(color: _accent(isDark), width: 1.5) : null,
                   ),
                   child: Stack(alignment: Alignment.center, children: [
-                    Text('\$dayNum', style: TextStyle(
+                    Text('$dayNum', style: TextStyle(
                       fontSize: 14,
                       fontWeight: isToday || isSelected ? FontWeight.bold : FontWeight.normal,
                       color: isSelected ? (isDark ? const Color(0xFF0B1120) : Colors.white) : _text(isDark),
@@ -248,8 +246,8 @@ class _CalendarPageState extends State<CalendarPage> {
           Text(e.emoji, style: const TextStyle(fontSize: 24)),
           const SizedBox(width: 10),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('\${e.crop}  •  \${e.id}', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: _text(isDark))),
-            Text('\${e.trays} trays  •  \${e.weight}kg  •  \${e.targetTemp}°C', style: TextStyle(fontSize: 12, color: _subtext(isDark))),
+            Text('${e.crop}  •  ${e.id}', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: _text(isDark))),
+            Text('${e.trays} trays  •  ${e.weight}kg  •  ${e.targetTemp}°C', style: TextStyle(fontSize: 12, color: _subtext(isDark))),
           ])),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -261,7 +259,7 @@ class _CalendarPageState extends State<CalendarPage> {
           const SizedBox(height: 12),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('Progress', style: TextStyle(fontSize: 12, color: _subtext(isDark))),
-            Text('\${(progress * 100).toStringAsFixed(0)}%', style: TextStyle(fontSize: 12, color: _accent(isDark), fontWeight: FontWeight.bold)),
+            Text('${(progress * 100).toStringAsFixed(0)}%', style: TextStyle(fontSize: 12, color: _accent(isDark), fontWeight: FontWeight.bold)),
           ]),
           const SizedBox(height: 6),
           ClipRRect(
@@ -270,7 +268,7 @@ class _CalendarPageState extends State<CalendarPage> {
           ),
           const SizedBox(height: 6),
           Text(
-            remaining.isNegative ? 'Overdue — check device' : 'Ends in \${_formatDuration(remaining)}',
+            remaining.isNegative ? 'Overdue — check device' : 'Ends in ${_formatDuration(remaining)}',
             style: TextStyle(fontSize: 12, color: remaining.isNegative ? const Color(0xFFEF4444) : _accent(isDark), fontWeight: FontWeight.w600),
           ),
         ],
