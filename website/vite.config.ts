@@ -11,5 +11,24 @@ export default defineConfig({
   server: {
     port: 3000,
     host: '0.0.0.0',
+    strictPort: true, // fail fast if port 3000 is taken rather than silently switching
+  },
+  preview: {
+    port: 4000,
+    host: '0.0.0.0',
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    minify: 'esbuild',
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          icons: ['lucide-react'],
+          animations: ['gsap', 'motion'],
+        },
+      },
+    },
   },
 });

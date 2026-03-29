@@ -4,6 +4,12 @@ dist/
 .astro/
 coverage/
 .DS_Store
+Thumbs.db
 *.log
+*.local
 .env*
 !.env.example
+
+# Debug / temp files
+test-server.mjs
+dummy.txt
