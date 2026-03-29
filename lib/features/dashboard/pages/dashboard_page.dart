@@ -4,6 +4,7 @@ import '../../../services/session_store.dart';
 import '../../../app/routes.dart';
 import '../../../app/mock_data.dart';
 import '../../../widgets/app_card.dart';
+import '../../../calender.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -37,15 +38,15 @@ class DashboardPage extends StatelessWidget {
                   end: Alignment.bottomCenter,
                   colors: isDark
                       ? [
-                          const Color(0xFF2D5016),
-                          const Color(0xFF1A3A0A),
-                          const Color(0xFF0A1628),
-                        ]
+                    const Color(0xFF2D5016),
+                    const Color(0xFF1A3A0A),
+                    const Color(0xFF0A1628),
+                  ]
                       : [
-                          const Color(0xFF5B8C2E),
-                          const Color(0xFF3D7A1C),
-                          const Color(0xFF2D6A12),
-                        ],
+                    const Color(0xFF5B8C2E),
+                    const Color(0xFF3D7A1C),
+                    const Color(0xFF2D6A12),
+                  ],
                 ),
                 borderRadius: const BorderRadius.only(
                   bottomLeft: Radius.circular(20),
@@ -83,13 +84,19 @@ class DashboardPage extends StatelessWidget {
                       ),
                       Row(
                         children: [
+                          // <--- Replaced the empty onPressed here
                           IconButton(
                             icon: const Icon(
                               Icons.calendar_today,
                               color: Colors.white,
                               size: 20,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (context) => const CalendarPage()),
+                              );
+                            },
                           ),
                           IconButton(
                             icon: const Icon(
@@ -392,7 +399,7 @@ class DashboardPage extends StatelessWidget {
                           'Begin drying',
                           const Color(0xFF4CAF50),
                           isDark,
-                          () => Navigator.of(
+                              () => Navigator.of(
                             context,
                           ).pushNamed(AppRoutes.startNewBatch),
                         ),
@@ -406,7 +413,7 @@ class DashboardPage extends StatelessWidget {
                           'Crop guidelines',
                           const Color(0xFF1976D2),
                           isDark,
-                          () => Navigator.of(
+                              () => Navigator.of(
                             context,
                           ).pushNamed(AppRoutes.cropGuide),
                         ),
@@ -424,7 +431,7 @@ class DashboardPage extends StatelessWidget {
                           'View history',
                           const Color(0xFFFF6B35),
                           isDark,
-                          () => Navigator.of(
+                              () => Navigator.of(
                             context,
                           ).pushNamed(AppRoutes.myRecords),
                         ),
@@ -438,7 +445,7 @@ class DashboardPage extends StatelessWidget {
                           'Manual control',
                           const Color(0xFF7C4DFF),
                           isDark,
-                          () => Navigator.of(
+                              () => Navigator.of(
                             context,
                           ).pushNamed(AppRoutes.manualControls),
                         ),
@@ -456,13 +463,13 @@ class DashboardPage extends StatelessWidget {
   }
 
   Widget _buildMetricCard(
-    BuildContext context,
-    IconData icon,
-    String label,
-    String value,
-    Color iconColor,
-    bool isDark,
-  ) {
+      BuildContext context,
+      IconData icon,
+      String label,
+      String value,
+      Color iconColor,
+      bool isDark,
+      ) {
     return AppCard(
       padding: const EdgeInsets.all(14),
       child: Column(
@@ -498,14 +505,14 @@ class DashboardPage extends StatelessWidget {
   }
 
   Widget _buildQuickAction(
-    BuildContext context,
-    IconData icon,
-    String label,
-    String subtitle,
-    Color color,
-    bool isDark,
-    VoidCallback onTap,
-  ) {
+      BuildContext context,
+      IconData icon,
+      String label,
+      String subtitle,
+      Color color,
+      bool isDark,
+      VoidCallback onTap,
+      ) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
