@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Impact | HelaDry Systems</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-black text-white antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 z-[10000] bg-white flex flex-col items-center justify-center transition-all duration-800 ease-[cubic-bezier(0.76,0,0.24,1)]">
+        <div class="relative flex flex-col items-center space-y-8">
+            <div class="w-24 h-24 bg-primary rounded-2xl flex items-center justify-center shadow-lg">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2"/></svg>
+            </div>
+            <div id="loader-bar" class="w-0 h-1 bg-primary rounded-full transition-all duration-[1000ms] ease-in-out"></div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-[5000] px-6 py-4 visible scrolled transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>
+                </div>
+                <span class="text-2xl font-heading font-extrabold text-primary tracking-tighter">HELADRY</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-10">
+                <a href="index.html" class="text-sm font-body font-semibold text-white/60 hover:text-white transition-colors uppercase tracking-widest">Home</a>
+                <a href="mission.html" class="text-sm font-body font-semibold text-white/60 hover:text-white transition-colors uppercase tracking-widest">Mission</a>
+                <a href="technology.html" class="text-sm font-body font-semibold text-white/60 hover:text-white transition-colors uppercase tracking-widest">Technology</a>
+                <a href="impact.html" class="text-sm font-body font-semibold text-white transition-colors uppercase tracking-widest">Impact</a>
+                <a href="team.html" class="text-sm font-body font-semibold text-white/60 hover:text-white transition-colors uppercase tracking-widest">Team</a>
+            </div>
+            <button class="bg-primary text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-primary-dark transition-all transform hover:scale-105">
+                Join Us
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-32">
+        <section id="impact" class="relative z-10 py-32 px-6 bg-black flex flex-col items-center justify-center text-center">
+            <div class="max-w-7xl mx-auto space-y-12 reveal active">
+                <span class="text-primary font-bold tracking-[0.5em] uppercase text-xs mb-6">Global Presence</span>
+                <h1 class="text-7xl md:text-9xl font-heading text-white leading-[0.8] tracking-widest uppercase mb-12">
+                    GLOBAL <br />
+                    <span class="text-primary italic">IMPACT</span>
+                </h1>
+                <div class="w-24 h-[2px] bg-primary mx-auto mb-12"></div>
+                <p class="text-gray-400 text-lg md:text-xl font-body max-w-2xl leading-loose mx-auto">
+                    Deploying sustainable solutions across continental borders, preserving the nutritional heritage of diverse agricultural landscapes. From local valleys to international markets.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-16 pt-24 text-left">
+                    <div class="space-y-4">
+                        <h3 class="text-4xl font-heading font-black text-white">500+</h3>
+                        <p class="text-primary font-bold uppercase text-[10px] tracking-widest">Farmers Impacted</p>
+                        <p class="text-white/20 text-xs">Empowering the backbone of agriculture.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-4xl font-heading font-black text-white">20k</h3>
+                        <p class="text-primary font-bold uppercase text-[10px] tracking-widest">Kgs Preserved</p>
+                        <p class="text-white/20 text-xs">Eliminating post-harvest waste at source.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-4xl font-heading font-black text-white">100%</h3>
+                        <p class="text-primary font-bold uppercase text-[10px] tracking-widest">Solar Powered</p>
+                        <p class="text-white/20 text-xs">Zero emissions in all processing phases.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black text-white py-24 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <span class="text-white font-heading font-black text-3xl tracking-tighter">HELA<span class="text-primary italic">DRY</span></span>
+            <div class="flex space-x-12 text-[10px] text-white/40 font-mono tracking-widest uppercase">
+                <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                <a href="mission.html" class="hover:text-white transition-colors">Mission</a>
+                <a href="technology.html" class="hover:text-white transition-colors">Technology</a>
+                <a href="team.html" class="hover:text-white transition-colors">Team</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

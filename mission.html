@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Mission | HelaDry Systems</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-white text-black antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 z-[10000] bg-white flex flex-col items-center justify-center transition-all duration-800 ease-[cubic-bezier(0.76,0,0.24,1)]">
+        <div class="relative flex flex-col items-center space-y-8">
+            <div class="w-24 h-24 bg-primary rounded-2xl flex items-center justify-center shadow-lg">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 1.41 1.41m2.12-2.12 1.41 1.41"/></svg>
+            </div>
+            <div id="loader-bar" class="w-0 h-1 bg-primary rounded-full transition-all duration-[1000ms] ease-in-out"></div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-[5000] px-6 py-4 visible scrolled transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>
+                </div>
+                <span class="text-2xl font-heading font-extrabold text-primary tracking-tighter">HELADRY</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-10">
+                <a href="index.html" class="text-sm font-body font-semibold text-gray-700 hover:text-primary transition-colors uppercase tracking-widest">Home</a>
+                <a href="mission.html" class="text-sm font-body font-semibold text-primary transition-colors uppercase tracking-widest">Mission</a>
+                <a href="technology.html" class="text-sm font-body font-semibold text-gray-700 hover:text-primary transition-colors uppercase tracking-widest">Technology</a>
+                <a href="impact.html" class="text-sm font-body font-semibold text-gray-700 hover:text-primary transition-colors uppercase tracking-widest">Impact</a>
+                <a href="team.html" class="text-sm font-body font-semibold text-gray-700 hover:text-primary transition-colors uppercase tracking-widest">Team</a>
+            </div>
+            <button class="bg-primary text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-primary-dark transition-all transform hover:scale-105 shadow-lg shadow-primary/20">
+                Get Started
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-32">
+        <section id="mission" class="py-24 px-6 overflow-hidden">
+            <div class="max-w-7xl mx-auto reveal active">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                    <div class="space-y-12">
+                        <div class="space-y-6">
+                            <span class="text-primary font-bold tracking-[0.4em] uppercase text-xs">Our Visionary Impact</span>
+                            <h1 class="text-6xl md:text-9xl font-heading text-black leading-tight tracking-tighter">
+                                Harvesting <br />
+                                <span class="text-primary italic">Pure Energy.</span>
+                            </h1>
+                        </div>
+                        <p class="text-xl text-gray-500 font-body leading-relaxed max-w-xl">
+                            Heladry is at the forefront of sustainable agriculture. We design and deploy advanced solar dehydration systems that preserve nutritional value while eliminating post-harvest waste.
+                        </p>
+                        <div class="w-24 h-[1px] bg-primary"></div>
+                        <div class="space-y-8">
+                            <div class="flex items-start space-x-6">
+                                <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold">1</div>
+                                <div class="space-y-2">
+                                    <h3 class="text-xl font-heading font-bold uppercase tracking-tight">Preserving Nutrition</h3>
+                                    <p class="text-gray-400 text-sm">Locking in essential vitamins and minerals through precise infrared and thermal control.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-6">
+                                <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold">2</div>
+                                <div class="space-y-2">
+                                    <h3 class="text-xl font-heading font-bold uppercase tracking-tight">Zero Waste</h3>
+                                    <p class="text-gray-400 text-sm">Empowering local farmers to process excess yield before it reaches expiration.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <div class="aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl relative z-10">
+                            <img src="https://picsum.photos/seed/heladry-mission/1200/1500" alt="Solar Dehydrator" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+                            <div class="absolute bottom-10 left-10 bg-white/90 backdrop-blur-md p-8 rounded-3xl shadow-2xl border border-white/20 max-w-[240px]">
+                                <p class="text-primary font-black text-4xl leading-none">95%</p>
+                                <p class="text-gray-600 text-sm font-bold mt-2 uppercase tracking-wider">Efficiency Increase in drying time</p>
+                            </div>
+                        </div>
+                        <div class="absolute -top-20 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+                        <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black text-white py-24 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="space-y-4">
+                <span class="text-2xl font-heading font-extrabold text-white tracking-tighter">HELA<span class="text-primary italic">DRY</span></span>
+                <p class="text-white/20 text-[10px] font-mono uppercase tracking-[0.5em]">&copy; 2026 Systems Lab</p>
+            </div>
+            <div class="flex space-x-12">
+                <a href="index.html" class="text-xs uppercase tracking-widest hover:text-primary transition-colors">Home</a>
+                <a href="technology.html" class="text-xs uppercase tracking-widest hover:text-primary transition-colors">Technology</a>
+                <a href="team.html" class="text-xs uppercase tracking-widest hover:text-primary transition-colors">Team</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

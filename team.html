@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | HelaDry Systems</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-gray-50 text-black antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <!-- Loading Screen (Consistency) -->
+    <div id="loading-screen" class="fixed inset-0 z-[10000] bg-white flex flex-col items-center justify-center transition-all duration-800 ease-[cubic-bezier(0.76,0,0.24,1)]">
+        <div class="relative flex flex-col items-center space-y-8">
+            <div class="w-24 h-24 bg-primary rounded-2xl flex items-center justify-center shadow-lg">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m12.72 12.72l1.41 1.41M1 12h2m18 0h2"/></svg>
+            </div>
+            <div id="loader-bar" class="w-0 h-1 bg-primary rounded-full transition-all duration-[1000ms] ease-in-out"></div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar (Always Visible on Subpages) -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-[5000] px-6 py-4 visible scrolled transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2"/></svg>
+                </div>
+                <span class="text-2xl font-heading font-extrabold text-primary tracking-tighter">HELADRY</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-10">
+                <a href="index.html" class="text-sm font-body font-semibold text-gray-700 hover:text-primary transition-colors uppercase tracking-widest">Home</a>
+                <a href="mission.html" class="text-sm font-body font-semibold text-gray-700 hover:text-primary transition-colors uppercase tracking-widest">Mission</a>
+                <a href="technology.html" class="text-sm font-body font-semibold text-gray-700 hover:text-primary transition-colors uppercase tracking-widest">Technology</a>
+                <a href="impact.html" class="text-sm font-body font-semibold text-gray-700 hover:text-primary transition-colors uppercase tracking-widest">Impact</a>
+                <a href="team.html" class="text-sm font-body font-semibold text-primary transition-colors uppercase tracking-widest">Team</a>
+            </div>
+            <button class="bg-primary text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-primary-dark transition-all transform hover:scale-105 shadow-lg shadow-primary/20">
+                Get Started
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-32">
+        <section id="team" class="py-24 px-6 overflow-hidden">
+            <div class="max-w-7xl mx-auto">
+                <div class="space-y-16 reveal active">
+                    <div class="text-center space-y-6">
+                        <span class="text-primary font-bold tracking-[0.4em] uppercase text-xs">The Visionaries</span>
+                        <h1 class="text-6xl md:text-9xl font-heading text-black leading-tight tracking-tighter">
+                            The Minds Behind <br />
+                            <span class="text-primary italic">HelaDry Systems.</span>
+                        </h1>
+                        <p class="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
+                            A multidisciplinary team of engineers, developers, and visionaries dedicated to solving post-harvest waste through sustainable solar technology.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                        <!-- 1. Dulnindu Saranga -->
+                        <div class="group relative space-y-6 reveal active">
+                            <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border border-gray-100">
+                                <img src="assets/team/Dulnindu.jpeg" alt="Dulnindu Saranga" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div class="text-center space-y-2">
+                                <h3 class="text-2xl font-heading font-bold text-black uppercase tracking-tight">Dulnindu Saranga</h3>
+                                <p class="text-primary font-bold text-xs uppercase tracking-widest italic">Lead Engineer, Firmware & Web</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Wethum Kiriwattuduwa -->
+                        <div class="group relative space-y-6 reveal active">
+                            <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border border-gray-100">
+                                <img src="assets/team/Wethum.jpeg" alt="Wethum Kiriwattuduwa" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div class="text-center space-y-2">
+                                <h3 class="text-2xl font-heading font-bold text-black uppercase tracking-tight">Wethum Kiriwattuduwa</h3>
+                                <p class="text-primary font-bold text-xs uppercase tracking-widest italic">Backend Developer</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Asjath Ahamed -->
+                        <div class="group relative space-y-6 reveal active">
+                            <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border border-gray-100">
+                                <img src="assets/team/Asjath.jpeg" alt="Asjath Ahamed" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div class="text-center space-y-2">
+                                <h3 class="text-2xl font-heading font-bold text-black uppercase tracking-tight">Asjath Ahamed</h3>
+                                <p class="text-primary font-bold text-xs uppercase tracking-widest italic">Frontend Developer</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Drian Logaeswaran -->
+                        <div class="group relative space-y-6 reveal active">
+                            <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border border-gray-100">
+                                <img src="assets/team/Drian.jpeg" alt="Drian Logaeswaran" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div class="text-center space-y-2">
+                                <h3 class="text-2xl font-heading font-bold text-black uppercase tracking-tight">Drian Logaeswaran</h3>
+                                <p class="text-primary font-bold text-xs uppercase tracking-widest italic">Web Developer & QA</p>
+                            </div>
+                        </div>
+
+                        <!-- 5. Kabilesh K -->
+                        <div class="group relative space-y-6 reveal active">
+                            <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border border-gray-100">
+                                <img src="assets/team/logo.png" alt="Kabilesh K" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div class="text-center space-y-2">
+                                <h3 class="text-2xl font-heading font-bold text-black uppercase tracking-tight">Kabilesh K</h3>
+                                <p class="text-primary font-bold text-xs uppercase tracking-widest italic">Frontend Developer & QA</p>
+                            </div>
+                        </div>
+
+                        <!-- 6. Seyed Aman Zahir -->
+                        <div class="group relative space-y-6 reveal active">
+                            <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border border-gray-100">
+                                <img src="assets/team/Aman.jpeg" alt="Seyed Aman Zahir" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div class="text-center space-y-2">
+                                <h3 class="text-2xl font-heading font-bold text-black uppercase tracking-tight">Seyed Aman Zahir</h3>
+                                <p class="text-primary font-bold text-xs uppercase tracking-widest italic">Backend Developer</p>
+                            </div>
+                        </div>
+
+                        <!-- 7. Lorshan Harith Ravichandran -->
+                        <div class="group relative space-y-6 reveal active lg:col-start-2">
+                            <div class="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border border-gray-100">
+                                <img src="assets/team/Lorshan.jpeg" alt="Lorshan Harith Ravichandran" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div class="text-center space-y-2">
+                                <h3 class="text-2xl font-heading font-bold text-black uppercase tracking-tight">Lorshan Harith</h3>
+                                <p class="text-primary font-bold text-xs uppercase tracking-widest italic">Web Developer & QA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black text-white py-24 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16">
+                <div class="space-y-6">
+                    <span class="text-2xl font-heading font-extrabold text-white tracking-tighter">HELADRY</span>
+                    <p class="text-white/40 text-sm leading-relaxed max-w-xs">Revolutionizing solar dehydration for a sustainable future.</p>
+                </div>
+                <!-- Shared Links (Consistent) -->
+                <div class="space-y-6">
+                    <h4 class="text-sm font-bold uppercase tracking-widest text-primary">Company</h4>
+                    <ul class="space-y-4 text-white/60 text-sm">
+                        <li><a href="mission.html" class="hover:text-white transition-colors">Mission</a></li>
+                        <li><a href="technology.html" class="hover:text-white transition-colors">Technology</a></li>
+                        <li><a href="team.html" class="hover:text-white transition-colors">Expert Team</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-6">
+                    <h4 class="text-sm font-bold uppercase tracking-widest text-primary">Contact</h4>
+                    <ul class="space-y-4 text-white/60 text-sm">
+                        <li>info@heladry.com.lk</li>
+                        <li>Colombo, Sri Lanka</li>
+                    </ul>
+                </div>
+                <div class="space-y-6 text-right">
+                    <div class="w-full h-[1px] bg-white/10 mb-4"></div>
+                    <p class="text-[10px] text-white/20 font-mono uppercase tracking-[0.4em]">&copy; 2026 Heladry Systems</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
